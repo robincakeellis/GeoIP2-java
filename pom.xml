@@ -36,6 +36,14 @@
             <email>goschwald@maxmind.com</email>
         </developer>
     </developers>
+
+    <pluginRepositories>
+        <pluginRepository>
+            <id>codegenome</id>
+            <url>https://artifacts.codegenomeproject.org/maven</url>
+        </pluginRepository>
+    </pluginRepositories>
+
     <repositories>
         <repository>
             <name>Central Portal Snapshots</name>
@@ -48,7 +56,13 @@
                 <enabled>true</enabled>
             </snapshots>
         </repository>
+
+        <repository>
+            <id>codegenome</id>
+            <url>https://artifacts.codegenomeproject.org/maven</url>
+        </repository>
     </repositories>
+
     <dependencies>
         <dependency>
             <groupId>com.maxmind.db</groupId>
@@ -256,6 +270,27 @@
                     <autoPublish>true</autoPublish>
                 </configuration>
             </plugin>
+
+            <plugin>
+                <groupId>org.openrewrite.maven</groupId>
+                <artifactId>rewrite-maven-plugin</artifactId>
+                <version>6.50.0</version>
+
+                <configuration>
+                    <exportDatatables>true</exportDatatables>
+                    <activeRecipes>
+                        <recipe>org.openrewrite.java.jackson.UpgradeJackson_2_3</recipe>
+                    </activeRecipes>
+                </configuration>
+
+                <dependencies>
+                    <dependency>
+                        <groupId>org.openrewrite.recipe</groupId>
+                        <artifactId>rewrite-jackson</artifactId>
+                        <version>1.31.0</version>
+                    </dependency>
+                </dependencies>
+            </plugin>
         </plugins>
     </build>
     <profiles>
@@ -264,7 +299,7 @@
             <!--
                 Starting with 3.1.0, this fails on Windows. Given that we only
                 technically need this when release and we don't release on Windows,
-                we can just disable it on Widnows. See this issue:
+                we can just disable it on Windows. See this issue:
                 https://github.com/mojohaus/exec-maven-plugin/issues/373
             -->
             <activation>
@@ -356,6 +391,7 @@
                             </execution>
                         </executions>
                     </plugin>
+
                 </plugins>
             </build>
         </profile>

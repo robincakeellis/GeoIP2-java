@@ -5,13 +5,11 @@ import tools.jackson.core.JsonParser;
 import com.maxmind.db.Network;
 import org.junit.jupiter.api.Test;
 import tools.jackson.core.json.JsonFactory;
-import java.io.IOException;
 import java.net.InetAddress;
 
 import static org.junit.jupiter.api.Assertions.*;
 
 final class NetworkDeserializerTest {
-
 
     private static Network parse(String jsonString) {
         var deserializer = new NetworkDeserializer();
@@ -44,9 +42,6 @@ final class NetworkDeserializerTest {
     void rejectsWhitespaceInCidr() {
         assertThrows(JacksonException.class, () -> parse("\"  10.0.0.0/8  \""));
     }
-
-
-
 
     @Test
     void returnsNullOnJsonNull() throws Exception {

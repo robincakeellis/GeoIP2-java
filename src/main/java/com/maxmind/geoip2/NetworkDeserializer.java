@@ -36,7 +36,7 @@ public final class NetworkDeserializer extends StdDeserializer<Network> {
             return null;
         }
         try{
-        return parseCidr(cidr);
+            return parseCidr(cidr);
         } catch (UnknownHostException e) {
             throw DatabindException.from(jsonparser, "Unknown host in CIDR: " + cidr, e);
         }
@@ -71,5 +71,4 @@ public final class NetworkDeserializer extends StdDeserializer<Network> {
                     "Invalid prefix length in CIDR: " + cidr, e);
         }
     }
-
 }
